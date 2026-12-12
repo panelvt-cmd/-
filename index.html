@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BKMV | Portal Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">B</div>
+    <div>
+      <h2>BKMV</h2>
+      <small>PORTAL PENGURUSAN STAFF</small>
+    </div>
+  </div>
+  <button id="homeLoginButton" class="outline-btn">Log Masuk</button>
+</header>
+
+<main id="homePage" class="page">
+  <section class="hero">
+    <span class="eyebrow">PORTAL RASMI BKMV</span>
+    <h1>Pengurusan Digital<br><span>BKMV</span></h1>
+    <p>Platform identiti staff, laporan, pengumuman dan hal ehwal BKMV.</p>
+    <button id="heroLoginButton" class="gold-btn">Log Masuk Portal</button>
+  </section>
+
+  <section class="feature-grid">
+    <article class="feature"><h3>Identiti Digital</h3><p>Profil dan kad ID staff.</p></article>
+    <article class="feature"><h3>Pusat Laporan</h3><p>Saluran laporan kepada pentadbiran.</p></article>
+    <article class="feature"><h3>Pusat Maklumat</h3><p>Pengumuman rasmi BKMV.</p></article>
+  </section>
+</main>
+
+<main id="loginPage" class="page hidden">
+  <section class="login-box">
+    <div class="logo big-logo">B</div>
+    <h2>Log Masuk BKMV</h2>
+    <p>Masukkan ID dan kata laluan anda.</p>
+
+    <form id="loginForm">
+      <label for="userID">ID Pengguna</label>
+      <input id="userID" autocomplete="username" required
+        placeholder="ADM001 atau BKMV001">
+
+      <label for="password">Kata Laluan</label>
+      <input id="password" type="password"
+        autocomplete="current-password" required>
+
+      <p id="loginError" class="error"></p>
+      <button class="gold-btn full-width" type="submit">Log Masuk</button>
+    </form>
+
+    <button id="backHomeButton" class="text-btn">Kembali ke halaman utama</button>
+  </section>
+</main>
+
+<main id="dashboardPage" class="page hidden">
+  <section class="dashboard-heading">
+    <div>
+      <span class="eyebrow">BKMV DIGITAL PORTAL</span>
+      <h1 id="welcomeName">Dashboard</h1>
+      <p id="accountType"></p>
+    </div>
+    <button id="logoutButton" class="outline-btn">Log Keluar</button>
+  </section>
+
+  <nav id="portalNav" class="portal-nav"></nav>
+
+  <section id="dashboardSection" class="panel portal-section">
+    <h2>Dashboard</h2>
+    <div id="dashboardStats" class="stats-grid"></div>
+    <p id="dashboardWelcome"></p>
+  </section>
+
+  <section id="profileSection" class="panel portal-section hidden">
+    <h2>Profil dan Kad Digital</h2>
+    <div class="digital-card">
+      <div class="card-heading">
+        <div class="logo">B</div>
+        <div><strong>BKMV</strong><small>DIGITAL IDENTITY</small></div>
+      </div>
+      <div class="card-body">
+        <div class="photo-box">BKMV</div>
+        <div>
+          <small>NAMA PEMEGANG</small>
+          <h2 id="profileName">-</h2>
+          <small>ID PENGGUNA</small>
+          <h3 id="profileID">-</h3>
+          <small>JAWATAN</small>
+          <p id="profilePosition">-</p>
+          <small>BAHAGIAN</small>
+          <p id="profileDepartment">-</p>
+        </div>
+      </div>
+      <div class="card-footer">IDENTITI DIGITAL BKMV</div>
+    </div>
+    <p id="profileEmail"></p>
+  </section>
+
+  <section id="reportSection" class="panel portal-section hidden">
+    <h2>Hantar Laporan</h2>
+    <p>Gunakan borang ini untuk menghantar laporan kepada Admin.</p>
+
+    <form id="reportForm" class="form-area">
+      <label for="reportTitle">Tajuk laporan</label>
+      <input id="reportTitle" maxlength="100" required>
+
+      <label for="reportCategory">Kategori laporan</label>
+      <select id="reportCategory" required>
+        <option value="">Pilih kategori</option>
+        <option>Aduan</option>
+        <option>Permohonan</option>
+        <option>Hal Ehwal Staff</option>
+        <option>Masalah Sistem</option>
+        <option>Lain-lain</option>
+      </select>
+
+      <label for="reportDescription">Keterangan</label>
+      <textarea id="reportDescription" rows="5" maxlength="3000" required></textarea>
+
+      <button class="gold-btn" type="submit">Hantar Laporan</button>
+    </form>
+
+    <p id="reportNotice" class="notice hidden"></p>
+    <hr>
+    <h3>Rekod Laporan Saya</h3>
+    <div id="myReports"></div>
+  </section>
+
+  <section id="adminReportsSection" class="panel portal-section hidden">
+    <h2>Laporan Staff</h2>
+    <p>Senarai laporan yang diterima oleh pentadbiran.</p>
+    <div id="allReports"></div>
+  </section>
+
+  <section id="announcementSection" class="panel portal-section hidden">
+    <h2>Pusat Maklumat BKMV</h2>
+
+    <div id="announcementAdminArea" class="hidden">
+      <h3>Terbitkan Maklumat</h3>
+      <form id="announcementForm" class="form-area">
+        <label for="announcementTitle">Tajuk</label>
+        <input id="announcementTitle" maxlength="120" required>
+
+        <label for="announcementBody">Kandungan maklumat</label>
+        <textarea id="announcementBody" rows="5" maxlength="4000" required></textarea>
+
+        <button class="gold-btn" type="submit">Terbitkan</button>
+      </form>
+      <hr>
+    </div>
+
+    <h3>Pengumuman dan Maklumat</h3>
+    <div id="announcementList"></div>
+  </section>
+
+  <section id="staffManagementSection" class="panel portal-section hidden">
+    <img class="section-logo" src="assets/bkmv-emblem.png" alt="Logo BKMV">
+    <h2>Pengurusan Staff</h2>
+    <form id="createStaffForm" class="form-area">
+      <label for="staffName">Nama penuh</label>
+      <input id="staffName" required>
+
+      <label for="staffPosition">Jawatan</label>
+      <input id="staffPosition" required>
+
+      <label for="staffDepartment">Bahagian / Jabatan</label>
+      <input id="staffDepartment" required>
+
+      <label for="staffEmail">E-mel</label>
+      <input id="staffEmail" type="email" required>
+
+      <label for="staffPassword">Kata laluan sementara</label>
+      <input id="staffPassword" type="password" minlength="6" required>
+
+      <button class="gold-btn" type="submit">Cipta Akaun Staff</button>
+    </form>
+
+    <p id="createdAccount" class="notice hidden"></p>
+    <hr>
+    <h3>Senarai Staff</h3>
+    <div id="staffList"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© BKMV Digital Identity Portal</p>
+  <small>Sistem demonstrasi BKMV</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
